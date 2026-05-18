@@ -716,6 +716,7 @@
               <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
                 <span id="trackingDisplay-${order.orderNumber}" style="font-size:14px; color:var(--text); ${order.tracking ? '' : 'color:var(--gray-mid); font-style:italic;'}">${order.tracking || "Not yet added"}</span>
                 <button class="btn btn-gray" style="padding:4px 10px; font-size:12px;" onclick="toggleTrackingEdit('${order.orderNumber}')">✏️ ${order.tracking ? "Edit" : "Add"}</button>
+                ${order.tracking ? `<a href="https://tools.usps.com/go/TrackConfirmAction?tLabels=${order.tracking.replace(/\s+/g, '')}" target="_blank" class="btn btn-blue" style="padding:4px 10px; font-size:12px;">📦 Track</a>` : ''}
               </div>
               <div id="trackingEdit-${order.orderNumber}" style="display:none; margin-top:8px;">
                 <div style="display:flex; gap:8px; align-items:center;">
