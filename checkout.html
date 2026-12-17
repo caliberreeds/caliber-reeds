@@ -515,27 +515,24 @@
   }
 
   async function confirmAndPlace() {
-    closeConfirmModal();
-    setLoading(true);
     const method = pendingPaymentMethod;
     const customerData = pendingCustomerData;
+    closeConfirmModal();
+    setLoading(true);
 
-    if (method === "venmo") {
-      try {
-        await submitToSheets(customerData, "venmo");
-        localStorage.setItem("reedCustomer", JSON.stringify(customerData));
-        window.location.href = "success.html?method=venmo";
-      } catch (err) {
-        setLoading(false);
-      }
-    } else if (method === "zelle") {
-      try {
-        await submitToSheets(customerData, "zelle");
-        localStorage.setItem("reedCustomer", JSON.stringify(customerData));
-        window.location.href = "success.html?method=zelle";
-      } catch (err) {
-        setLoading(false);
-      }
+    if (method !== "venmo" && method !== "zelle") {
+      setLoading(false);
+      return;
+    }
+
+    try {
+      await submitToSheets(customerData, method);
+      localStorage.setItem("reedCustomer", JSON.stringify(customerData));
+      window.location.href = "success.html?method=" + method;
+    } catch (err) {
+      console.error("Order submit failed:", err);
+      setLoading(false);
+      alert("Sorry, something went wrong placing your order. Please try again, or choose the card option.");
     }
   }
 
